@@ -383,7 +383,12 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 @media(max-width:767.98px){.floating-whatsapp{width:54px;height:54px;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.floating-whatsapp svg{width:30px;height:30px}.portfolio-footer{padding-bottom:78px}}
 @media(prefers-reduced-motion:reduce){.floating-whatsapp{transition:none}.floating-whatsapp:hover{transform:none}}
 </style>
-</head>
+<style>
+.inquiry-fallback{margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,.15)}
+.inquiry-fallback-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.inquiry-fallback-actions button{border:1px solid rgba(255,255,255,.28);background:transparent;color:inherit;border-radius:9px;padding:.65rem .85rem;font-size:.85rem;min-height:44px;flex:1 1 140px}
+.inquiry-fallback-actions button:hover,.inquiry-fallback-actions button:focus-visible{border-color:var(--portfolio-accent);color:var(--portfolio-accent)}
+</style></head>
 <body>
 <!-- ========== SECTION 01: HEADER START ========== -->
 <header class="portfolio-header" id="home">
@@ -561,8 +566,8 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 <form id="projectInquiry" action="https://formsubmit.co/moizzulfiqar96@outlook.com" method="POST">
 <input type="hidden" name="_subject" value="New portfolio inquiry | Moiz Zulfiqar"/>
 <input type="hidden" name="_template" value="table"/>
-<input type="hidden" name="_url" value="https://moiz678.github.io/MoizZulfiqar/#contact"/>
-<input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none"/>
+<input type="hidden" name="_url" value="https://moiz678.github.io/MoizZulfiqar/"/>
+
 <div class="row g-3">
 <div class="col-12 col-sm-6"><label for="inquiryName">Your name *</label><input autocomplete="name" class="form-control" id="inquiryName" maxlength="100" name="name" placeholder="Full name" required=""/></div>
 <div class="col-12 col-sm-6"><label for="inquiryEmail">Email address *</label><input autocomplete="email" class="form-control" id="inquiryEmail" maxlength="150" name="email" placeholder="you@example.com" required="" type="email"/></div>
@@ -570,9 +575,13 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 <div class="col-12 col-sm-6"><label for="inquiryService">Interested in *</label><select class="form-select" id="inquiryService" name="service" required=""><option disabled="" selected="" value="">Select a service</option><option>Lead generation</option><option>E-commerce growth</option><option>Meta Ads management</option><option>Audience &amp; creative strategy</option><option>Performance audit</option><option>Other / not sure yet</option></select></div>
 <div class="col-12 col-sm-6"><label for="inquiryBudget">Monthly ad budget</label><input class="form-control" id="inquiryBudget" maxlength="100" name="budget" placeholder="Amount + currency"/></div>
 <div class="col-12"><label for="inquiryMessage">Project goals *</label><textarea class="form-control" id="inquiryMessage" maxlength="2500" name="message" placeholder="Tell me what you'd like to achieve..." required="" rows="3"></textarea></div>
-<div class="col-12"><button class="contact-submit" type="submit"><span id="contactSubmitLabel">Send inquiry</span><span aria-hidden="true">↗</span></button><p class="contact-form-note" id="contactFormNote">Your inquiry is sent directly to my email via FormSubmit. You may be asked to complete a spam-prevention check. Your details are used to respond to your inquiry.</p></div>
+<div class="col-12"><button class="contact-submit" type="submit"><span id="contactSubmitLabel">Send inquiry</span><span aria-hidden="true">↗</span></button><p class="contact-form-note" id="contactFormNote">Submit your inquiry by email via FormSubmit. Complete the verification check if prompted, and review the submission confirmation. Your details are used to respond to your inquiry.</p></div>
 </div></form>
 <div aria-live="polite" class="contact-status" id="contactStatus" role="status"></div>
+<div class="inquiry-fallback" aria-label="Alternative inquiry methods">
+<p class="contact-form-note">Trouble submitting? Open your completed inquiry in Outlook or WhatsApp and send it there instead.</p>
+<div class="inquiry-fallback-actions"><button type="button" id="inquiryOutlook">Open in Outlook ↗</button><button type="button" id="inquiryWhatsApp">Open in WhatsApp ↗</button></div>
+</div>
 </div></div></div></section>
 </main>
 <footer class="portfolio-footer"><div class="container-fluid process-shell"><div class="footer-top"><div class="footer-brand"><span aria-hidden="true" class="brand-mark">MZ.</span><div><strong>Moiz Zulfiqar<span style="color:var(--portfolio-accent)">.</span></strong><small>Performance Marketing Specialist</small></div></div><nav aria-label="Footer navigation" class="footer-links"><a href="#results">Results</a><a href="#services">Services</a><a href="#work">Case Studies</a><a href="#contact">Contact</a></nav></div><div class="footer-bottom"><span>© <span id="footerYear">2026</span> Moiz Zulfiqar. All rights reserved.</span><a href="#home">Back to top ↑</a></div></div></footer>
@@ -1109,12 +1118,33 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
  document.querySelectorAll('[data-channel]').forEach(a=>{const key=a.dataset.channel;let url='';if(key==='email'){if(email)url='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:email}).toString();}else{try{const u=new URL(config[key]);if(u.protocol==='https:'&&(key==='linkedin'?/(^|\.)linkedin\.com$/i:/(^|\.)instagram\.com$/i).test(u.hostname))url=u.href;}catch{}}if(url){a.href=url;a.removeAttribute('aria-disabled');a.querySelector('[data-channel-label]').textContent=key==='email'?email:'View profile';a.target='_blank';a.rel='noopener noreferrer';}});
  const form=document.getElementById('projectInquiry');
  const status=document.getElementById('contactStatus');
- form.addEventListener('submit',e=>{
-  if(!form.reportValidity()){e.preventDefault();return;}
-  if(!form.elements.name.value.trim()||!form.elements.message.value.trim()){
-   e.preventDefault();status.textContent='Please enter your name and project goals.';return;
+ // Use a standard browser POST; leave the provider's CAPTCHA and confirmation enabled.
+ const valid=()=>{
+  if(!form.reportValidity())return false;
+  if(!form.elements.namedItem('name').value.trim()||!form.elements.namedItem('message').value.trim()){
+   status.textContent='Please enter your name and project goals.';return false;
   }
-  status.textContent='Submitting your inquiry…';
+  return true;
+ };
+ form.addEventListener('submit',e=>{
+  if(!valid()){e.preventDefault();return;}
+  status.textContent='Opening the secure submission page. Complete any verification requested there.';
+ });
+ window.addEventListener('pageshow',()=>{status.textContent='';});
+ const inquiryText=()=>{
+  const d=new FormData(form);
+  return ['New portfolio inquiry',...Object.entries({name:'Name',email:'Email',business:'Business / website',service:'Service',budget:'Monthly ad budget',message:'Project goals'}).map(([key,label])=>label+': '+(String(d.get(key)||'').trim()||'Not provided'))].join('\n');
+ };
+ document.getElementById('inquiryOutlook').addEventListener('click',()=>{
+  if(!valid())return;
+  const url='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:email,subject:'New portfolio inquiry | Moiz Zulfiqar',body:inquiryText()});
+  window.open(url,'_blank','noopener,noreferrer');
+  status.textContent='Outlook draft opened. Select Send in Outlook to complete your inquiry.';
+ });
+ document.getElementById('inquiryWhatsApp').addEventListener('click',()=>{
+  if(!valid())return;
+  window.open('https://wa.me/923023932569?text='+encodeURIComponent(inquiryText()),'_blank','noopener,noreferrer');
+  status.textContent='WhatsApp draft opened. Select Send in WhatsApp to complete your inquiry.';
  });
  document.getElementById('footerYear').textContent=new Date().getFullYear();
 })();
