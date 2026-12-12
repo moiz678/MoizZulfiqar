@@ -388,7 +388,22 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 .inquiry-fallback-actions{display:flex;flex-wrap:wrap;gap:.5rem}
 .inquiry-fallback-actions button{border:1px solid rgba(255,255,255,.28);background:transparent;color:inherit;border-radius:9px;padding:.65rem .85rem;font-size:.85rem;min-height:44px;flex:1 1 140px}
 .inquiry-fallback-actions button:hover,.inquiry-fallback-actions button:focus-visible{border-color:var(--portfolio-accent);color:var(--portfolio-accent)}
-</style></head>
+</style>
+<style id="email-chooser-styles">
+#emailPortalChooser{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 28px);overflow:auto;margin:auto;padding:clamp(18px,4vw,28px);border:1px solid #ffffff25;border-radius:22px;background:#181b23;color:#f8f6f0;box-shadow:0 24px 90px #0009;color-scheme:dark}
+#emailPortalChooser::backdrop{background:#08090dd1;backdrop-filter:blur(5px)}
+body.email-chooser-open{overflow:hidden}
+.email-chooser-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.email-chooser-kicker{color:#ff7949;text-transform:uppercase;letter-spacing:1.5px;font-size:10px;font-weight:600;margin-bottom:8px}
+#emailPortalTitle{font-size:clamp(24px,5vw,30px);font-weight:500;letter-spacing:-.045em;line-height:1.15;margin:0}
+.email-chooser-close{display:grid;place-items:center;flex:0 0 44px;height:44px;border:1px solid #ffffff25;border-radius:12px;background:#101218;color:#f8f6f0;font-size:24px;line-height:1;cursor:pointer}
+.email-chooser-description{color:#b9bbc5;font-size:14px;line-height:1.5;margin:0 0 18px;overflow-wrap:anywhere}.email-chooser-description strong{display:block;color:#f8f6f0;font-weight:500;margin-top:4px}
+.email-chooser-options{display:grid;gap:9px}.email-provider{display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 12px;border:1px solid #ffffff20;border-radius:12px;background:#101218;color:#f8f6f0;text-decoration:none;transition:border-color .2s,background .2s;min-width:0}
+.email-provider:hover{color:#fff;background:#252832;border-color:#ff7949}.email-provider:focus-visible,.email-chooser-close:focus-visible{outline:2px solid #ff7949;outline-offset:3px}
+.email-provider-mark{display:grid;place-items:center;flex:0 0 40px;height:40px;border-radius:10px;background:#fff;color:#d93025;font-size:21px;font-weight:750;line-height:1}.email-provider-mark svg{width:25px;height:25px}.email-provider-mark.outlook{background:#0966bd;color:#fff}.email-provider-mark.yahoo{background:#6001d2;color:white}.email-provider-mark.default{background:#323640;color:#f8f6f0}.email-provider-text{flex:1;min-width:0}.email-provider-text strong{display:block;font-size:14px;font-weight:600}.email-provider-text small{display:block;color:#a9aab3;font-size:11px;margin-top:3px}.email-provider-arrow{color:#ff7949;font-size:20px}.email-chooser-note{color:#a9aab3;font-size:11px;line-height:1.5;margin:16px 0 0}
+@media(prefers-reduced-motion:reduce){.email-provider{transition:none}}
+</style>
+</head>
 <body>
 <!-- ========== SECTION 01: HEADER START ========== -->
 <header class="portfolio-header" id="home">
@@ -556,7 +571,7 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 <h2 class="contact-title" id="contactTitle">Let's turn your<br/>goals into <em>growth.</em></h2>
 <p class="contact-description">Looking to generate more leads or grow your e-commerce business? Tell me about your goals, and let's explore a performance marketing strategy built around your business.</p>
 <div aria-label="Contact options" class="contact-options">
-<a class="contact-channel" data-channel="email" href="https://outlook.live.com/mail/0/deeplink/compose?to=moizzulfiqar96%40outlook.com" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span><strong>Email</strong><small data-channel-label="">moizzulfiqar96@outlook.com</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
+<a class="contact-channel" data-channel="email" href="mailto:moizzulfiqar96@outlook.com" aria-haspopup="dialog" aria-controls="emailPortalChooser"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="14" rx="3" width="18" x="3" y="5"></rect><path d="m3 7 9 6 9-6"></path></svg><span><strong>Email</strong><small data-channel-label="">moizzulfiqar96@outlook.com</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
 <a class="contact-channel" href="tel:+923023932569"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7l.7 3.2a2 2 0 0 1-.5 2.1L8 10.3a16 16 0 0 0 5.7 5.7l1.3-1.3a2 2 0 0 1 2.1-.5l3.2.7a2 2 0 0 1 1.7 2Z"/></svg><span><strong>Phone</strong><small>+92 302 3932569</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
 <a class="contact-channel" href="https://wa.me/923023932569" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M13.601 2.326A7.854 7.854 0 0 0 7.967 0C3.58 0 .007 3.573.007 7.965c0 1.403.368 2.774 1.06 3.986L0 16l4.156-1.09a7.93 7.93 0 0 0 3.808.97h.003c4.386 0 7.963-3.573 7.963-7.965a7.9 7.9 0 0 0-2.329-5.59zM7.967 14.54a6.6 6.6 0 0 1-3.37-.922l-.242-.144-2.466.647.658-2.403-.16-.247a6.6 6.6 0 0 1-1.014-3.507c0-3.65 2.975-6.622 6.598-6.622a6.56 6.56 0 0 1 4.67 1.94 6.57 6.57 0 0 1 1.936 4.674c-.004 3.653-2.976 6.625-6.61 6.625zm3.622-4.96c-.198-.1-1.171-.577-1.352-.643-.18-.066-.312-.1-.444.1-.132.197-.51.642-.626.774-.115.132-.23.148-.428.05-.198-.1-.837-.309-1.594-.985-.59-.526-.987-1.176-1.103-1.374-.115-.198-.012-.305.087-.403.09-.09.198-.23.297-.346.1-.115.132-.197.198-.33.066-.131.033-.247-.016-.346-.05-.1-.444-1.074-.61-1.47-.16-.39-.324-.337-.444-.343-.115-.006-.247-.008-.379-.008a.73.73 0 0 0-.527.247c-.18.198-.69.675-.69 1.647s.707 1.91.805 2.042c.1.132 1.39 2.122 3.367 2.975.47.203.836.324 1.122.414.472.15.902.129 1.242.078.379-.057 1.171-.479 1.336-.94.165-.462.165-.858.115-.94-.049-.083-.181-.132-.379-.231z"/></svg><span><strong>WhatsApp</strong><small>+92 302 3932569</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
 <a aria-disabled="true" class="contact-channel" data-channel="linkedin"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24"><rect height="18" rx="4" width="18" x="3" y="3"></rect><path d="M7 10v7m5-7v7m0-4a3 3 0 0 1 6 0v4"></path><circle cx="7" cy="7" r=".6"></circle></svg><span><strong>LinkedIn</strong><small data-channel-label="">Profile link to be added</small></span><span aria-hidden="true" class="channel-arrow">↗</span></a>
@@ -1115,7 +1130,7 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 (()=>{
  const config=JSON.parse(document.getElementById('contactConfig').textContent);
  const email=config.email.trim();
- document.querySelectorAll('[data-channel]').forEach(a=>{const key=a.dataset.channel;let url='';if(key==='email'){if(email)url='https://outlook.live.com/mail/0/deeplink/compose?'+new URLSearchParams({to:email}).toString();}else{try{const u=new URL(config[key]);if(u.protocol==='https:'&&(key==='linkedin'?/(^|\.)linkedin\.com$/i:/(^|\.)instagram\.com$/i).test(u.hostname))url=u.href;}catch{}}if(url){a.href=url;a.removeAttribute('aria-disabled');a.querySelector('[data-channel-label]').textContent=key==='email'?email:'View profile';a.target='_blank';a.rel='noopener noreferrer';}});
+ document.querySelectorAll('[data-channel]').forEach(a=>{const key=a.dataset.channel;let url='';if(key==='email'){if(email){a.href='mailto:'+email;a.querySelector('[data-channel-label]').textContent=email;}return;}else{try{const u=new URL(config[key]);if(u.protocol==='https:'&&(key==='linkedin'?/(^|\.)linkedin\.com$/i:/(^|\.)instagram\.com$/i).test(u.hostname))url=u.href;}catch{}}if(url){a.href=url;a.removeAttribute('aria-disabled');a.querySelector('[data-channel-label]').textContent=key==='email'?email:'View profile';a.target='_blank';a.rel='noopener noreferrer';}});
  const form=document.getElementById('projectInquiry');
  const status=document.getElementById('contactStatus');
  // Use a standard browser POST; leave the provider's CAPTCHA and confirmation enabled.
@@ -1165,5 +1180,29 @@ body.modal-open .floating-whatsapp{visibility:hidden;pointer-events:none}
 })();
 </script>
 <a class="floating-whatsapp" href="https://wa.me/923023932569" target="_blank" rel="noopener noreferrer" aria-label="Chat with Moiz Zulfiqar on WhatsApp" title="Chat on WhatsApp"><svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" d="M13.601 2.326A7.854 7.854 0 0 0 7.967 0C3.58 0 .007 3.573.007 7.965c0 1.403.368 2.774 1.06 3.986L0 16l4.156-1.09a7.93 7.93 0 0 0 3.808.97h.003c4.386 0 7.963-3.573 7.963-7.965a7.9 7.9 0 0 0-2.329-5.59zM7.967 14.54a6.6 6.6 0 0 1-3.37-.922l-.242-.144-2.466.647.658-2.403-.16-.247a6.6 6.6 0 0 1-1.014-3.507c0-3.65 2.975-6.622 6.598-6.622a6.56 6.56 0 0 1 4.67 1.94 6.57 6.57 0 0 1 1.936 4.674c-.004 3.653-2.976 6.625-6.61 6.625zm3.622-4.96c-.198-.1-1.171-.577-1.352-.643-.18-.066-.312-.1-.444.1-.132.197-.51.642-.626.774-.115.132-.23.148-.428.05-.198-.1-.837-.309-1.594-.985-.59-.526-.987-1.176-1.103-1.374-.115-.198-.012-.305.087-.403.09-.09.198-.23.297-.346.1-.115.132-.197.198-.33.066-.131.033-.247-.016-.346-.05-.1-.444-1.074-.61-1.47-.16-.39-.324-.337-.444-.343-.115-.006-.247-.008-.379-.008a.73.73 0 0 0-.527.247c-.18.198-.69.675-.69 1.647s.707 1.91.805 2.042c.1.132 1.39 2.122 3.367 2.975.47.203.836.324 1.122.414.472.15.902.129 1.242.078.379-.057 1.171-.479 1.336-.94.165-.462.165-.858.115-.94-.049-.083-.181-.132-.379-.231z"/></svg></a>
+
+<!-- Email provider chooser: independent of the inquiry form. -->
+<dialog id="emailPortalChooser" aria-labelledby="emailPortalTitle" aria-describedby="emailPortalDescription">
+ <div class="email-chooser-head"><div><div class="email-chooser-kicker">Contact / Email</div><h2 id="emailPortalTitle">Choose your email app.</h2></div><button class="email-chooser-close" type="button" aria-label="Close email options" autofocus>×</button></div>
+ <p id="emailPortalDescription" class="email-chooser-description">Send a message using your preferred email service.<strong>moizzulfiqar96@outlook.com</strong></p>
+ <div class="email-chooser-options">
+  <a class="email-provider" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;tf=cm&amp;to=moizzulfiqar96%40outlook.com" target="_blank" rel="noopener noreferrer"><span class="email-provider-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linejoin="round"><path stroke="#4285f4" d="M3 7v13"/><path stroke="#34a853" d="M21 7v13"/><path stroke="#ea4335" d="M3 7l9 7 9-7"/><path stroke="#fbbc04" d="M21 7v4"/></svg></span><span class="email-provider-text"><strong>Gmail</strong><small>Google Mail</small></span><span class="email-provider-arrow" aria-hidden="true">↗</span></a>
+  <a class="email-provider" href="https://outlook.live.com/mail/0/deeplink/compose?to=moizzulfiqar96%40outlook.com" target="_blank" rel="noopener noreferrer"><span class="email-provider-mark outlook" aria-hidden="true">O</span><span class="email-provider-text"><strong>Outlook</strong><small>Microsoft / Hotmail</small></span><span class="email-provider-arrow" aria-hidden="true">↗</span></a>
+  <a class="email-provider" href="https://compose.mail.yahoo.com/?to=moizzulfiqar96%40outlook.com" target="_blank" rel="noopener noreferrer"><span class="email-provider-mark yahoo" aria-hidden="true">Y!</span><span class="email-provider-text"><strong>Yahoo Mail</strong><small>Yahoo webmail</small></span><span class="email-provider-arrow" aria-hidden="true">↗</span></a>
+  <a class="email-provider" href="mailto:moizzulfiqar96@outlook.com"><span class="email-provider-mark default" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span><span class="email-provider-text"><strong>Default email app</strong><small>Apple Mail or your configured app</small></span><span class="email-provider-arrow" aria-hidden="true">↗</span></a>
+ </div><p class="email-chooser-note">Webmail opens in a new tab. Sign in if required, then compose and send your message.</p>
+</dialog>
+<script id="email-chooser-script">
+(()=>{
+ const dialog=document.getElementById('emailPortalChooser');
+ const trigger=document.querySelector('[data-channel="email"]');
+ if(!dialog||!trigger||typeof dialog.showModal!=='function')return;
+ trigger.addEventListener('click',event=>{event.preventDefault();if(!dialog.open){dialog.showModal();document.body.classList.add('email-chooser-open');}});
+ dialog.querySelector('.email-chooser-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
+ dialog.querySelectorAll('.email-provider').forEach(link=>link.addEventListener('click',()=>dialog.close()));
+ dialog.addEventListener('close',()=>{document.body.classList.remove('email-chooser-open');trigger.focus({preventScroll:true});});
+})();
+</script>
 </body>
 </html>
